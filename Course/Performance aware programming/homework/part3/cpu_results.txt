@@ -1,0 +1,18 @@
+=> 0x0000555555556c12 <+45>:    b8 00 00 00 00          mov    $0x0,%eax
+   0x0000555555556c17 <+50>:    66 0f 1f 84 00 00 00 00 00      nopw   0x0(%rax,%rax,1)
+   0x0000555555556c20 <+59>:    88 44 05 00             mov    %al,0x0(%rbp,%rax,1)
+   0x0000555555556c24 <+63>:    48 83 c0 01             add    $0x1,%rax
+   0x0000555555556c28 <+67>:    48 39 43 08             cmp    %rax,0x8(%rbx)
+   0x0000555555556c2c <+71>:    73 f2                   jae    0x555555556c20 <WriteToAllBytes(repetition_tester*, FileContent*)+59>
+
+   ignoring the first two setting up the inst, this loop uses 14 bytes for the encoding
+
+   with the -O1 setting this is avg 3.17 GB/s
+   Min : 882931798 (294.855226ms) 3.469064 GB/s
+   Max : 3833561550 (1280.218542ms) 0.798982 GB/sPF:268139.0000 (4.0000k/fault)
+   Avg : 964000535 (321.928145ms) 3.177329 GB/sPF:2708.4747 (396.0010k/fault)
+
+the CPU freq is 2.99 GHZ(cyclec/s) . So 1 iteration of the loop takes cycle = 2.99GHZ/3.17GB/s ~0.88 cycles/iteration. 
+
+
+

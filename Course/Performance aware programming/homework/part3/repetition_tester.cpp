@@ -198,9 +198,9 @@ static bool isTesting(repetition_tester *tester) {
           results->MinTime = accum;
 
           tester->TimeTestStartedAt = currentTime;
-          PrintTime("Min", results->MinTime, tester->CPUFreq,
-                    tester->ByteCount);
-          printf("\n");
+          // PrintTime("Min", results->MinTime, tester->CPUFreq,
+          //         tester->ByteCount);
+          // printf("\n");
         }
 
         tester->TimeTrackerStart = 0;

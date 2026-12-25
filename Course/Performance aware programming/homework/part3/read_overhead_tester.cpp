@@ -1,4 +1,3 @@
-
 #include "repetition_tester.cpp"
 #include <alloca.h>
 #include <cstddef>
@@ -71,6 +70,60 @@ static void WriteToAllBytes(repetition_tester *tester, FileContent *content) {
     for (u64 index = 0; index <= content->size; index++) {
       buffer[index] = (u8)index;
     }
+    EndTime(tester);
+    // CountBytes(tester, content->size);
+    tester->ByteCount = content->size;
+    Deallocate(content, buffer);
+  }
+}
+
+extern "C" void MOVAllBytesASM(u64 Count, char *Data);
+extern "C" void NOPAllBytesASM(u64 Count);
+extern "C" void CMPAllBytesASM(u64 Count);
+extern "C" void DECAllBytesASM(u64 Count);
+
+static void MovAllBytes(repetition_tester *tester, FileContent *content) {
+  while (isTesting(tester)) {
+
+    char *buffer = Allocate(content);
+    BeginTime(tester);
+    MOVAllBytesASM(content->size, buffer);
+    EndTime(tester);
+    // CountBytes(tester, content->size);
+    tester->ByteCount = content->size;
+    Deallocate(content, buffer);
+  }
+}
+
+static void NopAllBytes(repetition_tester *tester, FileContent *content) {
+  while (isTesting(tester)) {
+    char *buffer = Allocate(content);
+    BeginTime(tester);
+    NOPAllBytesASM(content->size);
+    EndTime(tester);
+    // CountBytes(tester, content->size);
+    tester->ByteCount = content->size;
+    Deallocate(content, buffer);
+  }
+}
+
+static void CmpAllBytes(repetition_tester *tester, FileContent *content) {
+  while (isTesting(tester)) {
+    char *buffer = Allocate(content);
+    BeginTime(tester);
+    CMPAllBytesASM(content->size);
+    EndTime(tester);
+    // CountBytes(tester, content->size);
+    tester->ByteCount = content->size;
+    Deallocate(content, buffer);
+  }
+}
+
+static void DecAllBytes(repetition_tester *tester, FileContent *content) {
+  while (isTesting(tester)) {
+    char *buffer = Allocate(content);
+    BeginTime(tester);
+    DECAllBytesASM(content->size);
     EndTime(tester);
     // CountBytes(tester, content->size);
     tester->ByteCount = content->size;

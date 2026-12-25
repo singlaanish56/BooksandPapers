@@ -22,9 +22,14 @@ struct test_function {
 };
 
 test_function test_functions[] = {{"WriteToAllBytes", WriteToAllBytes},
-                                  {"fread", ReadFRead},
-                                  {"istream", ReadIStream},
-                                  {"posix", ReadPOSIX}};
+                                  {"MovAllBytes", MovAllBytes},
+                                  {"NopAllBytes", NopAllBytes},
+                                  {"CmpAllBytes", CmpAllBytes},
+                                  {"DecAllBytes", DecAllBytes}};
+
+//{"fread", ReadFRead},
+//{"istream", ReadIStream},
+//{"posix", ReadPOSIX}};
 
 int main(int argc, char *argv[]) {
 
@@ -46,7 +51,8 @@ int main(int argc, char *argv[]) {
         // loop over the functions of that are supposed to be tested
         for (u32 i = 0; i < ArrayCount(test_functions); ++i) {
 
-          for (u32 j = 0; j < AllocationType_Count; ++j) {
+          // replace the 1 with AllocationType_Count
+          for (u32 j = 0; j < 1; ++j) {
 
             file_data.alloc = (allocation_type)j;
             test_function func = test_functions[i];

@@ -14,5 +14,35 @@
 
 the CPU freq is 2.99 GHZ(cyclec/s) . So 1 iteration of the loop takes cycle = 2.99GHZ/3.17GB/s ~0.88 cycles/iteration. 
 
+--------- injecting asm directly to the cpp code -----
 
+--- WriteToAllBytes ---
+
+Min : 918586485 (306.764251ms) 3.334390 GB/s
+Max : 3865633949 (1290.938113ms) 0.792347 GB/sPF:268139.0000 (4.0000k/fault)
+Avg : 995841717 (332.563829ms) 3.075715 GB/sPF:4965.5370 (216.0005k/fault)
+
+--- MovAllBytes ---
+
+Min : 907450995 (303.062150ms) 3.375122 GB/s
+Max : 969183360 (323.678958ms) 3.160142 GB/s
+Avg : 926533443 (309.435131ms) 3.305609 GB/s
+
+--- NopAllBytes ---
+
+Min : 847712550 (283.110800ms) 3.612973 GB/s
+Max : 921130261 (307.630134ms) 3.325005 GB/s
+Avg : 870974607 (290.879636ms) 3.516477 GB/s
+
+--- CmpAllBytes ---
+
+Min : 844145610 (281.919347ms) 3.628242 GB/s
+Max : 899176320 (300.297956ms) 3.406189 GB/s
+Avg : 866438770 (289.364595ms) 3.534889 GB/s
+
+--- DecAllBytes ---
+
+Min : 848149875 (283.257746ms) 3.611098 GB/s
+Max : 907478475 (303.071798ms) 3.375014 GB/s
+Avg : 868715589 (290.126105ms) 3.525610 GB/s
 

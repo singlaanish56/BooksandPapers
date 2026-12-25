@@ -1,0 +1,35 @@
+# Launch
+gdb --args ./a.out b.json
+
+#flavor
+set disassembly-flavor intel
+
+# Set breakpoint in recursive.cpp
+(gdb) break recursive.cpp:25
+
+# Run
+(gdb) run
+
+# Inspect source
+(gdb) list
+
+# Inspect call stack
+(gdb) bt
+
+# Inspect variables
+(gdb) info locals
+
+# Show assembly and source
+(gdb) disassemble /s
+
+# Inspect instructions around current instruction
+(gdb) x/15i $pc-20
+
+# Execute one instruction
+(gdb) stepi
+
+# Inspect next instructions
+(gdb) x/15i $pc
+
+# Continue
+(gdb) continue

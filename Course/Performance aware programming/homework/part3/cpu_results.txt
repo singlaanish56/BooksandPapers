@@ -46,3 +46,32 @@ Min : 848149875 (283.257746ms) 3.611098 GB/s
 Max : 907478475 (303.071798ms) 3.375014 GB/s
 Avg : 868715589 (290.126105ms) 3.525610 GB/s
 
+clearly for above the bottleneck seems to be the mov inst
+so adding nop and various nop instructions to see where does frontend cpu bottlenecks
+
+---- different nop inst-----
+
+--- NOP1AllBytesASM ---
+
+Min : 823217068 (274.915107ms) 3.637487 GB/s
+Max : 898873559 (300.180755ms) 3.331326 GB/s
+Avg : 841014659 (280.858651ms) 3.560510 GB/s
+
+--- NOP3AllBytesASM ---
+
+Min : 823566868 (275.046941ms) 3.635743 GB/s
+Max : 871306080 (290.990424ms) 3.436539 GB/s
+Avg : 840922109 (280.843078ms) 3.560707 GB/s
+
+--- NOP6AllBytesASM ---
+
+Min : 1318534830 (440.353260ms) 2.270904 GB/s
+Max : 1395577980 (466.083488ms) 2.145538 GB/s
+Avg : 1341874390 (448.148012ms) 2.231406 GB/s
+
+--- NOP9AllBytesASM ---
+
+Min : 2476750022 (827.161565ms) 1.208954 GB/s
+Max : 2724837751 (910.015560ms) 1.098882 GB/s
+Avg : 2520040472 (841.619300ms) 1.188186 GB/s
+

@@ -38,6 +38,9 @@ static u64 ReadOSTimer(void)
 #include <x86intrin.h>
 #include <sys/time.h>
 #include <sys/resource.h>
+#include <fcntl.h> 
+#include <unistd.h>
+#include <sys/types.h>
 
 static u64 GetOSTimerFreq(void)
 {
@@ -109,4 +112,28 @@ static u64 EstimateCPUTimerFreq(void){
 	
 	return CPUFreq;
     
+}
+
+static u64 MAXOSRandomCount(void){
+    return 0x7ffff000;
+}
+
+
+
+static void FillWithRandomBytes(u64 Count, u8* Buffer){
+  u64 maxrandcount = MAXOSRandomCount();
+  u64 offset = 0;
+
+  int devRandom = open("/dev/urandom", O_RDONLY);
+  while(offset < Count){
+    u64 bytesleft = Count - offset;
+    if(bytesleft > maxrandcount) bytesleft = maxrandcount;
+
+    read(devRandom, Buffer, Count);
+    offset += bytesleft;
+
+  }
+
+  close(devRandom);
+
 }

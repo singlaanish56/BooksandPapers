@@ -75,3 +75,48 @@ Min : 2476750022 (827.161565ms) 1.208954 GB/s
 Max : 2724837751 (910.015560ms) 1.098882 GB/s
 Avg : 2520040472 (841.619300ms) 1.188186 GB/s
 
+-- a conditional loop with the skip option based on the random number in the buffer---
+
+one thing is the never taken branch is not super better than the taken branches(which was the case for casey's skylake chip) while this is similar to other amd metrics posted in the comments, need to investigate further
+
+--- ConditionalASM, NeverTaken ---
+
+Min : 1729869540 (577.682418ms) 1.731055 GB/s
+Max : 1874690610 (626.044786ms) 1.597330 GB/s
+Avg : 1803893152 (602.402282ms) 1.660020 GB/s
+
+--- ConditionalASM, AlwaysTaken ---
+
+Min : 2614976430 (873.319252ms) 1.145057 GB/s
+Max : 3058790578 (1021.539112ms) 0.978915 GB/s
+Avg : 2776187592 (927.158671ms) 1.078564 GB/s
+
+--- ConditionalASM, Taken2 ---
+
+Min : 2387183310 (797.246045ms) 1.254318 GB/s
+Max : 2780044290 (928.449569ms) 1.077064 GB/s
+Avg : 2502924131 (835.899932ms) 1.196315 GB/s
+
+--- ConditionalASM, Taken3 ---
+
+Min : 2125542570 (709.865343ms) 1.408718 GB/s
+Max : 3359268660 (1121.891621ms) 0.891352 GB/s
+Avg : 2307253330 (770.551105ms) 1.297772 GB/s
+
+--- ConditionalASM, Taken4 ---
+
+Min : 2035282290 (679.726319ms) 1.471180 GB/s
+Max : 3032637962 (1012.814708ms) 0.987347 GB/s
+Avg : 2249429278 (751.245314ms) 1.331123 GB/s
+
+--- ConditionalASM, CRTRandom ---
+
+Min : 12497690850 (4173.862349ms) 0.239586 GB/s
+Max : 14223054780 (4750.083319ms) 0.210523 GB/s
+Avg : 13227479240 (4417.590276ms) 0.226368 GB/s
+
+--- ConditionalASM, OSRandom ---
+
+Min : 12541144980 (4188.382728ms) 0.238756 GB/s
+Max : 13402485840 (4476.045870ms) 0.223411 GB/s
+Avg : 13113228318 (4379.442154ms) 0.228340 GB/s
